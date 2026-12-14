@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Expense Tracker &amp; Budget Dashboard | Yuvansh Sharma</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --navy: #1E293B;
+      --blue: #2563EB;
+      --dark-blue: #1E3A8A;
+      --teal: #0D9488;
+      --green: #059669;
+      --amber: #D97706;
+      --red: #DC2626;
+      --purple: #6D28D9;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --muted: #64748B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+    header {
+      background: var(--navy);
+      color: #F8FAFC;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 { font-size: 1.15rem; font-weight: 700; }
+    header p { font-size: 0.78rem; color: #94A3B8; margin-top: 2px; }
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34D399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sidebar h2 { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--text); border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; }
+    .filter-group label { display: block; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      background: #F8FAFC;
+      color: var(--text);
+    }
+    .hierarchy-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 0.75rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .btn-reset {
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: var(--dark-blue); }
+    .main { display: flex; flex-direction: column; gap: 16px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--dark-blue);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .kpi.teal { border-left-color: var(--teal); }
+    .kpi.green { border-left-color: var(--green); }
+    .kpi.red { border-left-color: var(--red); }
+    .kpi.purple { border-left-color: var(--purple); }
+    .kpi-title { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; margin: 4px 0; color: var(--text); }
+    .kpi-sub { font-size: 0.72rem; font-weight: 600; color: #475569; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 1100px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .card h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .chart-wrap { position: relative; height: 255px; width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th { background: var(--navy); color: white; text-align: left; padding: 8px 10px; }
+    td { padding: 7px 10px; border-bottom: 1px solid #E2E8F0; }
+    tr:nth-child(even) { background: #F8FAFC; }
+    .flag-breach { color: var(--red); font-weight: 700; background: #FFF1F2; }
+    .flag-warn { color: var(--amber); font-weight: 700; }
+    .flag-ok { color: var(--green); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Power BI Web View &nbsp;|&nbsp; Personal Expense Tracker &amp; Budget Dashboard</h1>
+      <p>Oracle View: V_MONTHLY_EXPENSE_DASHBOARD &bull; Period: Jul 2026 &ndash; Dec 2026 &bull; Yuvansh Sharma (B.Tech CSE, Sec CSE-36)</p>
+    </div>
+    <span class="badge-ok">Reconciled: 0.00% Variance (212 Txns)</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>INTERACTIVE SLICERS</h2>
+      <div class="filter-group">
+        <label for="monthFilter">Billing Month</label>
+        <select id="monthFilter">
+          <option value="ALL">All Months (Jul &ndash; Dec 2026)</option>
+          <option value="2026-07">2026-07 (July)</option>
+          <option value="2026-08">2026-08 (August - Warning)</option>
+          <option value="2026-09">2026-09 (September)</option>
+          <option value="2026-10">2026-10 (October - Breach)</option>
+          <option value="2026-11">2026-11 (November - Warning)</option>
+          <option value="2026-12">2026-12 (December up to 14th)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="modeFilter">Payment Mode</label>
+        <select id="modeFilter">
+          <option value="ALL">All Payment Modes</option>
+          <option value="UPI">UPI</option>
+          <option value="Card">Debit / Credit Card</option>
+          <option value="Cash">Cash</option>
+          <option value="Amazon Pay">Amazon Pay</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="catFilter">Expense Category</label>
+        <select id="catFilter">
+          <option value="ALL">All Categories (7)</option>
+          <option value="Rent & Utilities">Rent &amp; Utilities</option>
+          <option value="Shopping & Groceries">Shopping &amp; Groceries</option>
+          <option value="Food & Dining">Food &amp; Dining</option>
+          <option value="Transport">Transport</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Education">Education</option>
+          <option value="Healthcare">Healthcare</option>
+        </select>
+      </div>
+
+      <button class="btn-reset" onclick="resetFilters()">Reset All Slicers</button>
+
+      <div class="hierarchy-box">
+        <strong>Star-Schema Hierarchy:</strong><br />
+        &bull; Fact: <code>FACT_EXPENSES</code><br />
+        &bull; Dims: <code>DIM_DATE</code>, <code>DIM_CATEGORY</code>, <code>DIM_PAYMENT_MODE</code><br />
+        &bull; PL/SQL Audit: <code>SP_CHECK_MONTHLY_BUDGET</code>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-title">Total Net Spend</div>
+          <div class="kpi-val" id="kpiNet">&#8377;1,00,604</div>
+          <div class="kpi-sub" id="kpiGross">Gross &#8377;1,02,878 &minus; Refunds</div>
+        </div>
+        <div class="kpi teal">
+          <div class="kpi-title">Filtered Transactions</div>
+          <div class="kpi-val" id="kpiCount">212</div>
+          <div class="kpi-sub">Budget Cap: &#8377;20,600 / mo</div>
+        </div>
+        <div class="kpi green">
+          <div class="kpi-title">Total Refunds Credited</div>
+          <div class="kpi-val" id="kpiRefund">-&#8377;2,274</div>
+          <div class="kpi-sub" id="kpiRefundSub">4 Reconciled Refund Entries</div>
+        </div>
+        <div class="kpi red">
+          <div class="kpi-title">PL/SQL Breach Alerts</div>
+          <div class="kpi-val">7 Cat / 1 Mo</div>
+          <div class="kpi-sub">Oct Breach: +&#8377;2,013 Over Cap</div>
+        </div>
+        <div class="kpi purple">
+          <div class="kpi-title">Top Payment Channel</div>
+          <div class="kpi-val" id="kpiTopMode">UPI (71.0%)</div>
+          <div class="kpi-sub" id="kpiTopModeSub">&#8377;71,466 across 141 Txns</div>
+        </div>
+      </section>
+
+      <section class="charts-grid">
+        <div class="card">
+          <h3>Net Spend Share by Category (INR)</h3>
+          <div class="chart-wrap"><canvas id="catChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Monthly Net Spend Trend vs. &#8377;20,600 Budget Cap</h3>
+          <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Net Spend by Payment Mode (INR)</h3>
+          <div class="chart-wrap"><canvas id="modeChart"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>PL/SQL Budget Check Output (SP_CHECK_MONTHLY_BUDGET)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Category</th>
+                <th>Actual (&#8377;)</th>
+                <th>Limit (&#8377;)</th>
+                <th>PL/SQL Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2026-08</td><td>Rent &amp; Utilities</td><td>8,042.25</td><td>7,500.00</td><td class="flag-breach">BREACH (+7.2%)</td></tr>
+              <tr><td>2026-08</td><td>Shopping &amp; Groceries</td><td>3,870.16</td><td>3,000.00</td><td class="flag-breach">BREACH (+29.0%)</td></tr>
+              <tr><td>2026-09</td><td>Transport</td><td>2,628.96</td><td>2,200.00</td><td class="flag-breach">BREACH (+19.5%)</td></tr>
+              <tr><td>2026-10</td><td>Shopping &amp; Groceries</td><td>6,757.89</td><td>3,000.00</td><td class="flag-breach">BREACH (+125.3%)</td></tr>
+              <tr><td>2026-10</td><td>Transport</td><td>3,555.79</td><td>2,200.00</td><td class="flag-breach">BREACH (+61.6%)</td></tr>
+              <tr><td>2026-11</td><td>Shopping &amp; Groceries</td><td>4,448.22</td><td>3,000.00</td><td class="flag-breach">BREACH (+48.3%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const TRANSACTIONS = [{"id": "TXN1001", "date": "2026-07-02", "month": "2026-07", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PG Room Rent - Ghaziabad", "amt": 5500.0}, {"id": "TXN1002", "date": "2026-07-05", "month": "2026-07", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Airtel Xstream Fiber Share", "amt": 499.0}, {"id": "TXN1003", "date": "2026-07-08", "month": "2026-07", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Jio Prepaid Recharge", "amt": 299.0}, {"id": "TXN1004", "date": "2026-07-29", "month": "2026-07", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PVVNL Electricity Bill", "amt": 944.14}, {"id": "TXN1005", "date": "2026-07-07", "month": "2026-07", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "ABES Canteen & Chai", "amt": 102.56}, {"id": "TXN1006", "date": "2026-07-07", "month": "2026-07", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 323.26}, {"id": "TXN1007", "date": "2026-07-11", "month": "2026-07", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 110.38}, {"id": "TXN1008", "date": "2026-07-20", "month": "2026-07", "cat": "Food & Dining", "mode": "Card", "type": "DEBIT", "desc": "Dominos Pizza Split", "amt": 271.07}, {"id": "TXN1009", "date": "2026-07-02", "month": "2026-07", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 151.73}, {"id": "TXN1010", "date": "2026-07-07", "month": "2026-07", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 479.04}, {"id": "TXN1011", "date": "2026-07-03", "month": "2026-07", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 413.99}, {"id": "TXN1012", "date": "2026-07-13", "month": "2026-07", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 237.19}, {"id": "TXN1013", "date": "2026-07-01", "month": "2026-07", "cat": "Food & Dining", "mode": "Card", "type": "DEBIT", "desc": "Dominos Pizza Split", "amt": 417.03}, {"id": "TXN1014", "date": "2026-07-12", "month": "2026-07", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 86.76}, {"id": "TXN1015", "date": "2026-07-28", "month": "2026-07", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 77.92}, {"id": "TXN1016", "date": "2026-07-06", "month": "2026-07", "cat": "Transport", "mode": "Cash", "type": "DEBIT", "desc": "Shared E-Rickshaw", "amt": 24.09}, {"id": "TXN1017", "date": "2026-07-26", "month": "2026-07", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 329.03}, {"id": "TXN1018", "date": "2026-07-15", "month": "2026-07", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 262.85}, {"id": "TXN1019", "date": "2026-07-16", "month": "2026-07", "cat": "Transport", "mode": "Cash", "type": "DEBIT", "desc": "Shared E-Rickshaw", "amt": 35.02}, {"id": "TXN1020", "date": "2026-07-06", "month": "2026-07", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Bike Ride", "amt": 102.58}, {"id": "TXN1021", "date": "2026-07-05", "month": "2026-07", "cat": "Transport", "mode": "Cash", "type": "DEBIT", "desc": "Shared E-Rickshaw", "amt": 20.91}, {"id": "TXN1022", "date": "2026-07-10", "month": "2026-07", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Blinkit Instant Groceries", "amt": 485.15}, {"id": "TXN1023", "date": "2026-07-03", "month": "2026-07", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Reliance Smart Grocery", "amt": 375.83}, {"id": "TXN1024", "date": "2026-07-04", "month": "2026-07", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Blinkit Instant Groceries", "amt": 445.65}, {"id": "TXN1025", "date": "2026-07-27", "month": "2026-07", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Blinkit Instant Groceries", "amt": 508.68}, {"id": "TXN1026", "date": "2026-07-21", "month": "2026-07", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Reliance Smart Grocery", "amt": 353.51}, {"id": "TXN1027", "date": "2026-07-01", "month": "2026-07", "cat": "Education", "mode": "UPI", "type": "DEBIT", "desc": "Stationery & Graph Sheets", "amt": 132.05}, {"id": "TXN1028", "date": "2026-07-18", "month": "2026-07", "cat": "Education", "mode": "Cash", "type": "DEBIT", "desc": "Lab File & Spiral Printouts", "amt": 73.79}, {"id": "TXN1029", "date": "2026-07-02", "month": "2026-07", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Spotify Premium Student", "amt": 59.0}, {"id": "TXN1030", "date": "2026-07-29", "month": "2026-07", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Weekend Gaming Cafe", "amt": 192.83}, {"id": "TXN1031", "date": "2026-07-20", "month": "2026-07", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Weekend Gaming Cafe", "amt": 200.14}, {"id": "TXN1032", "date": "2026-07-15", "month": "2026-07", "cat": "Healthcare", "mode": "Cash", "type": "DEBIT", "desc": "Clinic Consultation Fee", "amt": 445.98}, {"id": "TXN1033", "date": "2026-08-02", "month": "2026-08", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PG Room Rent - Ghaziabad", "amt": 5500.0}, {"id": "TXN1034", "date": "2026-08-05", "month": "2026-08", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Airtel Xstream Fiber Share", "amt": 499.0}, {"id": "TXN1035", "date": "2026-08-08", "month": "2026-08", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Jio Prepaid Recharge", "amt": 299.0}, {"id": "TXN1036", "date": "2026-08-02", "month": "2026-08", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PVVNL Electricity Bill", "amt": 1025.45}, {"id": "TXN1037", "date": "2026-08-02", "month": "2026-08", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PVVNL Electricity Bill", "amt": 718.8}, {"id": "TXN1038", "date": "2026-08-10", "month": "2026-08", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 88.56}, {"id": "TXN1039", "date": "2026-08-19", "month": "2026-08", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 430.86}, {"id": "TXN1040", "date": "2026-08-07", "month": "2026-08", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 68.94}, {"id": "TXN1041", "date": "2026-08-13", "month": "2026-08", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 473.3}, {"id": "TXN1042", "date": "2026-08-11", "month": "2026-08", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 69.78}, {"id": "TXN1043", "date": "2026-08-01", "month": "2026-08", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 93.36}, {"id": "TXN1044", "date": "2026-08-19", "month": "2026-08", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 407.92}, {"id": "TXN1045", "date": "2026-08-16", "month": "2026-08", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 96.14}, {"id": "TXN1046", "date": "2026-08-31", "month": "2026-08", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "ABES Canteen & Chai", "amt": 47.27}, {"id": "TXN1047", "date": "2026-08-04", "month": "2026-08", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 310.47}, {"id": "TXN1048", "date": "2026-08-24", "month": "2026-08", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 103.75}, {"id": "TXN1049", "date": "2026-08-24", "month": "2026-08", "cat": "Transport", "mode": "Card", "type": "DEBIT", "desc": "IRCTC Train Ticket", "amt": 876.01}, {"id": "TXN1050", "date": "2026-08-20", "month": "2026-08", "cat": "Transport", "mode": "Card", "type": "DEBIT", "desc": "IRCTC Train Ticket", "amt": 512.7}, {"id": "TXN1051", "date": "2026-08-14", "month": "2026-08", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Bike Ride", "amt": 117.52}, {"id": "TXN1052", "date": "2026-08-25", "month": "2026-08", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 289.52}, {"id": "TXN1053", "date": "2026-08-20", "month": "2026-08", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Uber Auto Ghaziabad", "amt": 202.56}, {"id": "TXN1054", "date": "2026-08-19", "month": "2026-08", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 366.03}, {"id": "TXN1055", "date": "2026-08-18", "month": "2026-08", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Blinkit Instant Groceries", "amt": 421.72}, {"id": "TXN1056", "date": "2026-08-08", "month": "2026-08", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Reliance Smart Grocery", "amt": 609.54}, {"id": "TXN1057", "date": "2026-08-21", "month": "2026-08", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "Flipkart Apparel & Footwear", "amt": 1320.75}, {"id": "TXN1058", "date": "2026-08-07", "month": "2026-08", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "DMart Monthly Essentials", "amt": 368.11}, {"id": "TXN1059", "date": "2026-08-15", "month": "2026-08", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "Flipkart Apparel & Footwear", "amt": 625.07}, {"id": "TXN1060", "date": "2026-08-31", "month": "2026-08", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Reliance Smart Grocery", "amt": 524.97}, {"id": "TXN1061", "date": "2026-08-28", "month": "2026-08", "cat": "Education", "mode": "Cash", "type": "DEBIT", "desc": "Lab File & Spiral Printouts", "amt": 72.8}, {"id": "TXN1062", "date": "2026-08-09", "month": "2026-08", "cat": "Education", "mode": "Amazon Pay", "type": "DEBIT", "desc": "Engineering Reference Book", "amt": 536.05}, {"id": "TXN1063", "date": "2026-08-02", "month": "2026-08", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Spotify Premium Student", "amt": 59.0}, {"id": "TXN1064", "date": "2026-08-08", "month": "2026-08", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Weekend Gaming Cafe", "amt": 313.2}, {"id": "TXN1065", "date": "2026-08-14", "month": "2026-08", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Weekend Gaming Cafe", "amt": 304.39}, {"id": "TXN1066", "date": "2026-08-15", "month": "2026-08", "cat": "Healthcare", "mode": "Card", "type": "DEBIT", "desc": "MedPlus OTC & Supplements", "amt": 242.06}, {"id": "TXN1067", "date": "2026-09-02", "month": "2026-09", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PG Room Rent - Ghaziabad", "amt": 5500.0}, {"id": "TXN1068", "date": "2026-09-05", "month": "2026-09", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Airtel Xstream Fiber Share", "amt": 499.0}, {"id": "TXN1069", "date": "2026-09-08", "month": "2026-09", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Jio Prepaid Recharge", "amt": 299.0}, {"id": "TXN1070", "date": "2026-09-11", "month": "2026-09", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PVVNL Electricity Bill", "amt": 842.08}, {"id": "TXN1071", "date": "2026-09-15", "month": "2026-09", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 388.04}, {"id": "TXN1072", "date": "2026-09-20", "month": "2026-09", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 276.76}, {"id": "TXN1073", "date": "2026-09-05", "month": "2026-09", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 367.08}, {"id": "TXN1074", "date": "2026-09-10", "month": "2026-09", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 83.23}, {"id": "TXN1075", "date": "2026-09-20", "month": "2026-09", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 399.22}, {"id": "TXN1076", "date": "2026-09-08", "month": "2026-09", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 399.25}, {"id": "TXN1077", "date": "2026-09-12", "month": "2026-09", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 434.93}, {"id": "TXN1078", "date": "2026-09-10", "month": "2026-09", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 115.05}, {"id": "TXN1079", "date": "2026-09-20", "month": "2026-09", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 89.28}, {"id": "TXN1080", "date": "2026-09-08", "month": "2026-09", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "ABES Canteen & Chai", "amt": 40.95}, {"id": "TXN1081", "date": "2026-09-25", "month": "2026-09", "cat": "Food & Dining", "mode": "Card", "type": "DEBIT", "desc": "Dominos Pizza Split", "amt": 289.82}, {"id": "TXN1082", "date": "2026-09-26", "month": "2026-09", "cat": "Food & Dining", "mode": "Card", "type": "DEBIT", "desc": "Dominos Pizza Split", "amt": 309.35}, {"id": "TXN1083", "date": "2026-09-07", "month": "2026-09", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 245.03}, {"id": "TXN1084", "date": "2026-09-05", "month": "2026-09", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Bike Ride", "amt": 130.68}, {"id": "TXN1085", "date": "2026-09-10", "month": "2026-09", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Bike Ride", "amt": 130.16}, {"id": "TXN1086", "date": "2026-09-24", "month": "2026-09", "cat": "Transport", "mode": "Cash", "type": "DEBIT", "desc": "Shared E-Rickshaw", "amt": 44.55}, {"id": "TXN1087", "date": "2026-09-06", "month": "2026-09", "cat": "Transport", "mode": "Cash", "type": "DEBIT", "desc": "Shared E-Rickshaw", "amt": 44.84}, {"id": "TXN1088", "date": "2026-09-11", "month": "2026-09", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 242.66}, {"id": "TXN1089", "date": "2026-09-07", "month": "2026-09", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Uber Auto Ghaziabad", "amt": 133.07}, {"id": "TXN1090", "date": "2026-09-15", "month": "2026-09", "cat": "Transport", "mode": "Card", "type": "DEBIT", "desc": "IRCTC Train Ticket", "amt": 744.64}, {"id": "TXN1091", "date": "2026-09-15", "month": "2026-09", "cat": "Transport", "mode": "Card", "type": "DEBIT", "desc": "IRCTC Train Ticket", "amt": 778.33}, {"id": "TXN1092", "date": "2026-09-04", "month": "2026-09", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Blinkit Instant Groceries", "amt": 357.75}, {"id": "TXN1093", "date": "2026-09-10", "month": "2026-09", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Blinkit Instant Groceries", "amt": 488.97}, {"id": "TXN1094", "date": "2026-09-14", "month": "2026-09", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "Flipkart Apparel & Footwear", "amt": 1255.02}, {"id": "TXN1095", "date": "2026-09-15", "month": "2026-09", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Blinkit Instant Groceries", "amt": 257.92}, {"id": "TXN1096", "date": "2026-09-01", "month": "2026-09", "cat": "Education", "mode": "Amazon Pay", "type": "DEBIT", "desc": "Engineering Reference Book", "amt": 519.28}, {"id": "TXN1097", "date": "2026-09-01", "month": "2026-09", "cat": "Education", "mode": "Card", "type": "DEBIT", "desc": "Udemy / Coursera Course", "amt": 514.05}, {"id": "TXN1098", "date": "2026-09-02", "month": "2026-09", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Spotify Premium Student", "amt": 59.0}, {"id": "TXN1099", "date": "2026-09-07", "month": "2026-09", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Badminton Court Booking Split", "amt": 187.83}, {"id": "TXN1100", "date": "2026-09-27", "month": "2026-09", "cat": "Healthcare", "mode": "Card", "type": "DEBIT", "desc": "MedPlus OTC & Supplements", "amt": 367.32}, {"id": "TXN1101", "date": "2026-10-02", "month": "2026-10", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PG Room Rent - Ghaziabad", "amt": 5500.0}, {"id": "TXN1102", "date": "2026-10-05", "month": "2026-10", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Airtel Xstream Fiber Share", "amt": 499.0}, {"id": "TXN1103", "date": "2026-10-08", "month": "2026-10", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Jio Prepaid Recharge", "amt": 299.0}, {"id": "TXN1104", "date": "2026-10-27", "month": "2026-10", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PVVNL Electricity Bill", "amt": 835.0}, {"id": "TXN1105", "date": "2026-10-30", "month": "2026-10", "cat": "Rent & Utilities", "mode": "Cash", "type": "DEBIT", "desc": "RO Drinking Water Cans", "amt": 210.09}, {"id": "TXN1106", "date": "2026-10-15", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 106.92}, {"id": "TXN1107", "date": "2026-10-19", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "ABES Canteen & Chai", "amt": 42.11}, {"id": "TXN1108", "date": "2026-10-21", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 91.09}, {"id": "TXN1109", "date": "2026-10-14", "month": "2026-10", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 106.68}, {"id": "TXN1110", "date": "2026-10-08", "month": "2026-10", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 95.98}, {"id": "TXN1111", "date": "2026-10-18", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 258.89}, {"id": "TXN1112", "date": "2026-10-24", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 372.01}, {"id": "TXN1113", "date": "2026-10-03", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 96.15}, {"id": "TXN1114", "date": "2026-10-18", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 258.4}, {"id": "TXN1115", "date": "2026-10-27", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "ABES Canteen & Chai", "amt": 36.91}, {"id": "TXN1116", "date": "2026-10-05", "month": "2026-10", "cat": "Food & Dining", "mode": "Card", "type": "DEBIT", "desc": "Dominos Pizza Split", "amt": 314.89}, {"id": "TXN1117", "date": "2026-10-22", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 445.06}, {"id": "TXN1118", "date": "2026-10-10", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 307.31}, {"id": "TXN1119", "date": "2026-10-07", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 375.08}, {"id": "TXN1120", "date": "2026-10-23", "month": "2026-10", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 101.46}, {"id": "TXN1121", "date": "2026-10-30", "month": "2026-10", "cat": "Food & Dining", "mode": "Card", "type": "DEBIT", "desc": "Dominos Pizza Split", "amt": 273.25}, {"id": "TXN1122", "date": "2026-10-20", "month": "2026-10", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "ABES Canteen & Chai", "amt": 50.87}, {"id": "TXN1123", "date": "2026-10-04", "month": "2026-10", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Bike Ride", "amt": 124.43}, {"id": "TXN1124", "date": "2026-10-12", "month": "2026-10", "cat": "Transport", "mode": "Cash", "type": "DEBIT", "desc": "Shared E-Rickshaw", "amt": 41.01}, {"id": "TXN1125", "date": "2026-10-31", "month": "2026-10", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 379.51}, {"id": "TXN1126", "date": "2026-10-21", "month": "2026-10", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Bike Ride", "amt": 135.42}, {"id": "TXN1127", "date": "2026-10-02", "month": "2026-10", "cat": "Transport", "mode": "Cash", "type": "DEBIT", "desc": "Shared E-Rickshaw", "amt": 44.45}, {"id": "TXN1128", "date": "2026-10-07", "month": "2026-10", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Uber Auto Ghaziabad", "amt": 117.97}, {"id": "TXN1129", "date": "2026-10-10", "month": "2026-10", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Bike Ride", "amt": 117.86}, {"id": "TXN1130", "date": "2026-10-12", "month": "2026-10", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 248.68}, {"id": "TXN1131", "date": "2026-10-19", "month": "2026-10", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 364.06}, {"id": "TXN1132", "date": "2026-10-29", "month": "2026-10", "cat": "Transport", "mode": "Card", "type": "DEBIT", "desc": "IRCTC Train Ticket", "amt": 729.25}, {"id": "TXN1133", "date": "2026-10-06", "month": "2026-10", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 259.63}, {"id": "TXN1134", "date": "2026-10-26", "month": "2026-10", "cat": "Transport", "mode": "Card", "type": "DEBIT", "desc": "IRCTC Train Ticket", "amt": 666.29}, {"id": "TXN1135", "date": "2026-10-16", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "DMart Monthly Essentials", "amt": 596.76}, {"id": "TXN1136", "date": "2026-10-31", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Reliance Smart Grocery", "amt": 410.9}, {"id": "TXN1137", "date": "2026-10-19", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "DMart Monthly Essentials", "amt": 519.89}, {"id": "TXN1138", "date": "2026-10-01", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "Amazon Accessories/Gadgets", "amt": 1724.88}, {"id": "TXN1139", "date": "2026-10-14", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Reliance Smart Grocery", "amt": 314.43}, {"id": "TXN1140", "date": "2026-10-23", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "Flipkart Apparel & Footwear", "amt": 1159.78}, {"id": "TXN1141", "date": "2026-10-23", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Blinkit Instant Groceries", "amt": 470.6}, {"id": "TXN1142", "date": "2026-10-05", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "DMart Monthly Essentials", "amt": 312.94}, {"id": "TXN1143", "date": "2026-10-05", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "Amazon Accessories/Gadgets", "amt": 856.71}, {"id": "TXN1144", "date": "2026-10-10", "month": "2026-10", "cat": "Education", "mode": "UPI", "type": "DEBIT", "desc": "Stationery & Graph Sheets", "amt": 126.53}, {"id": "TXN1145", "date": "2026-10-16", "month": "2026-10", "cat": "Education", "mode": "Card", "type": "DEBIT", "desc": "Udemy / Coursera Course", "amt": 535.73}, {"id": "TXN1146", "date": "2026-10-02", "month": "2026-10", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Spotify Premium Student", "amt": 59.0}, {"id": "TXN1147", "date": "2026-10-13", "month": "2026-10", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "BookMyShow Movie Ticket", "amt": 327.23}, {"id": "TXN1148", "date": "2026-10-06", "month": "2026-10", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "BookMyShow Movie Ticket", "amt": 439.26}, {"id": "TXN1149", "date": "2026-10-15", "month": "2026-10", "cat": "Healthcare", "mode": "Cash", "type": "DEBIT", "desc": "Clinic Consultation Fee", "amt": 463.01}, {"id": "TXN1150", "date": "2026-11-02", "month": "2026-11", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PG Room Rent - Ghaziabad", "amt": 5500.0}, {"id": "TXN1151", "date": "2026-11-05", "month": "2026-11", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Airtel Xstream Fiber Share", "amt": 499.0}, {"id": "TXN1152", "date": "2026-11-08", "month": "2026-11", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Jio Prepaid Recharge", "amt": 299.0}, {"id": "TXN1153", "date": "2026-11-09", "month": "2026-11", "cat": "Rent & Utilities", "mode": "Cash", "type": "DEBIT", "desc": "RO Drinking Water Cans", "amt": 190.17}, {"id": "TXN1154", "date": "2026-11-06", "month": "2026-11", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 170.23}, {"id": "TXN1155", "date": "2026-11-24", "month": "2026-11", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 488.48}, {"id": "TXN1156", "date": "2026-11-01", "month": "2026-11", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 118.41}, {"id": "TXN1157", "date": "2026-11-10", "month": "2026-11", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 332.27}, {"id": "TXN1158", "date": "2026-11-21", "month": "2026-11", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 240.65}, {"id": "TXN1159", "date": "2026-11-07", "month": "2026-11", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 409.82}, {"id": "TXN1160", "date": "2026-11-22", "month": "2026-11", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Gauri Cafe Snacks", "amt": 154.32}, {"id": "TXN1161", "date": "2026-11-30", "month": "2026-11", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 141.74}, {"id": "TXN1162", "date": "2026-11-30", "month": "2026-11", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "ABES Canteen & Chai", "amt": 35.38}, {"id": "TXN1163", "date": "2026-11-02", "month": "2026-11", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 484.91}, {"id": "TXN1164", "date": "2026-11-02", "month": "2026-11", "cat": "Food & Dining", "mode": "Card", "type": "DEBIT", "desc": "Dominos Pizza Split", "amt": 331.76}, {"id": "TXN1165", "date": "2026-11-14", "month": "2026-11", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Bike Ride", "amt": 126.74}, {"id": "TXN1166", "date": "2026-11-10", "month": "2026-11", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Uber Auto Ghaziabad", "amt": 207.57}, {"id": "TXN1167", "date": "2026-11-17", "month": "2026-11", "cat": "Transport", "mode": "Cash", "type": "DEBIT", "desc": "Shared E-Rickshaw", "amt": 24.59}, {"id": "TXN1168", "date": "2026-11-28", "month": "2026-11", "cat": "Transport", "mode": "Card", "type": "DEBIT", "desc": "IRCTC Train Ticket", "amt": 560.63}, {"id": "TXN1169", "date": "2026-11-24", "month": "2026-11", "cat": "Transport", "mode": "Card", "type": "DEBIT", "desc": "IRCTC Train Ticket", "amt": 879.69}, {"id": "TXN1170", "date": "2026-11-15", "month": "2026-11", "cat": "Transport", "mode": "Cash", "type": "DEBIT", "desc": "Shared E-Rickshaw", "amt": 45.52}, {"id": "TXN1171", "date": "2026-11-04", "month": "2026-11", "cat": "Transport", "mode": "Card", "type": "DEBIT", "desc": "IRCTC Train Ticket", "amt": 490.64}, {"id": "TXN1172", "date": "2026-11-03", "month": "2026-11", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Bike Ride", "amt": 128.11}, {"id": "TXN1173", "date": "2026-11-25", "month": "2026-11", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "Amazon Accessories/Gadgets", "amt": 1527.44}, {"id": "TXN1174", "date": "2026-11-20", "month": "2026-11", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "Flipkart Apparel & Footwear", "amt": 1252.81}, {"id": "TXN1175", "date": "2026-11-11", "month": "2026-11", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "Amazon Accessories/Gadgets", "amt": 1390.53}, {"id": "TXN1176", "date": "2026-11-17", "month": "2026-11", "cat": "Shopping & Groceries", "mode": "UPI", "type": "DEBIT", "desc": "Blinkit Instant Groceries", "amt": 277.44}, {"id": "TXN1177", "date": "2026-11-13", "month": "2026-11", "cat": "Education", "mode": "Amazon Pay", "type": "DEBIT", "desc": "Engineering Reference Book", "amt": 507.56}, {"id": "TXN1178", "date": "2026-11-26", "month": "2026-11", "cat": "Education", "mode": "UPI", "type": "DEBIT", "desc": "Stationery & Graph Sheets", "amt": 134.04}, {"id": "TXN1179", "date": "2026-11-02", "month": "2026-11", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Spotify Premium Student", "amt": 59.0}, {"id": "TXN1180", "date": "2026-11-12", "month": "2026-11", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Weekend Gaming Cafe", "amt": 336.87}, {"id": "TXN1181", "date": "2026-11-11", "month": "2026-11", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Weekend Gaming Cafe", "amt": 294.1}, {"id": "TXN1182", "date": "2026-11-07", "month": "2026-11", "cat": "Healthcare", "mode": "UPI", "type": "DEBIT", "desc": "Apollo Pharmacy Medicines", "amt": 356.0}, {"id": "TXN1183", "date": "2026-12-02", "month": "2026-12", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "PG Room Rent - Ghaziabad", "amt": 5500.0}, {"id": "TXN1184", "date": "2026-12-05", "month": "2026-12", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Airtel Xstream Fiber Share", "amt": 499.0}, {"id": "TXN1185", "date": "2026-12-08", "month": "2026-12", "cat": "Rent & Utilities", "mode": "UPI", "type": "DEBIT", "desc": "Jio Prepaid Recharge", "amt": 299.0}, {"id": "TXN1186", "date": "2026-12-08", "month": "2026-12", "cat": "Rent & Utilities", "mode": "Cash", "type": "DEBIT", "desc": "RO Drinking Water Cans", "amt": 179.16}, {"id": "TXN1187", "date": "2026-12-10", "month": "2026-12", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "ABES Canteen & Chai", "amt": 89.36}, {"id": "TXN1188", "date": "2026-12-10", "month": "2026-12", "cat": "Food & Dining", "mode": "Cash", "type": "DEBIT", "desc": "Hostel/PG Mess Extra Meal", "amt": 95.47}, {"id": "TXN1189", "date": "2026-12-11", "month": "2026-12", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 312.34}, {"id": "TXN1190", "date": "2026-12-10", "month": "2026-12", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Order", "amt": 237.04}, {"id": "TXN1191", "date": "2026-12-14", "month": "2026-12", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Dinner", "amt": 363.89}, {"id": "TXN1192", "date": "2026-12-12", "month": "2026-12", "cat": "Food & Dining", "mode": "Card", "type": "DEBIT", "desc": "Dominos Pizza Split", "amt": 361.54}, {"id": "TXN1193", "date": "2026-12-07", "month": "2026-12", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Uber Auto Ghaziabad", "amt": 160.89}, {"id": "TXN1194", "date": "2026-12-14", "month": "2026-12", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "DMRC Delhi Metro Card", "amt": 334.38}, {"id": "TXN1195", "date": "2026-12-03", "month": "2026-12", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Bike Ride", "amt": 134.41}, {"id": "TXN1196", "date": "2026-12-07", "month": "2026-12", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "DMart Monthly Essentials", "amt": 581.29}, {"id": "TXN1197", "date": "2026-12-12", "month": "2026-12", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "DMart Monthly Essentials", "amt": 317.93}, {"id": "TXN1198", "date": "2026-12-01", "month": "2026-12", "cat": "Education", "mode": "UPI", "type": "DEBIT", "desc": "Stationery & Graph Sheets", "amt": 91.99}, {"id": "TXN1199", "date": "2026-12-11", "month": "2026-12", "cat": "Education", "mode": "UPI", "type": "DEBIT", "desc": "Stationery & Graph Sheets", "amt": 177.74}, {"id": "TXN1200", "date": "2026-12-02", "month": "2026-12", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "Spotify Premium Student", "amt": 59.0}, {"id": "TXN1201", "date": "2026-12-09", "month": "2026-12", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "BookMyShow Movie Ticket", "amt": 468.13}, {"id": "TXN1202", "date": "2026-12-10", "month": "2026-12", "cat": "Entertainment", "mode": "UPI", "type": "DEBIT", "desc": "BookMyShow Movie Ticket", "amt": 453.01}, {"id": "TXN1203", "date": "2026-12-11", "month": "2026-12", "cat": "Healthcare", "mode": "UPI", "type": "DEBIT", "desc": "Apollo Pharmacy Medicines", "amt": 435.68}, {"id": "TXN9001", "date": "2026-07-31", "month": "2026-07", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Zomato Late Night Order", "amt": 345.0}, {"id": "TXN9002", "date": "2026-08-31", "month": "2026-08", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Blinkit Midnight Snacks", "amt": 260.0}, {"id": "TXN9003", "date": "2026-09-30", "month": "2026-09", "cat": "Transport", "mode": "UPI", "type": "DEBIT", "desc": "Rapido Late Ride", "amt": 135.0}, {"id": "TXN9004", "date": "2026-10-31", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "Card", "type": "DEBIT", "desc": "Amazon Festive Deal", "amt": 1690.0}, {"id": "TXN9005", "date": "2026-11-30", "month": "2026-11", "cat": "Food & Dining", "mode": "UPI", "type": "DEBIT", "desc": "Swiggy Exam Night Meal", "amt": 290.0}, {"id": "TXN9101", "date": "2026-08-14", "month": "2026-08", "cat": "Food & Dining", "mode": "UPI", "type": "REFUND", "desc": "Zomato Cancelled Order Refund", "amt": -420.0}, {"id": "TXN9102", "date": "2026-10-12", "month": "2026-10", "cat": "Shopping & Groceries", "mode": "Card", "type": "REFUND", "desc": "Amazon Return Refund", "amt": -1299.0}, {"id": "TXN9103", "date": "2026-11-21", "month": "2026-11", "cat": "Transport", "mode": "Card", "type": "REFUND", "desc": "IRCTC Ticket Cancellation Refund", "amt": -380.0}, {"id": "TXN9104", "date": "2026-12-06", "month": "2026-12", "cat": "Shopping & Groceries", "mode": "UPI", "type": "REFUND", "desc": "Blinkit Missing Item Refund", "amt": -175.0}];
+    const ALL_MONTHS = ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"];
+    const CAT_COLORS = ["#1E3A8A", "#2563EB", "#0D9488", "#F59E0B", "#8B5CF6", "#EC4899", "#64748B"];
+
+    let catChart, trendChart, modeChart;
+
+    function fmtINR(num) {
+      return "\u20B9" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    function updateDashboard() {
+      const mVal = document.getElementById("monthFilter").value;
+      const pVal = document.getElementById("modeFilter").value;
+      const cVal = document.getElementById("catFilter").value;
+
+      const filtered = TRANSACTIONS.filter(t =>
+        (mVal === "ALL" || t.month === mVal) &&
+        (pVal === "ALL" || t.mode === pVal) &&
+        (cVal === "ALL" || t.cat === cVal)
+      );
+
+      let gross = 0, refunds = 0, refundCount = 0;
+      const catMap = {}, modeMap = {}, monthMap = {};
+      ALL_MONTHS.forEach(m => monthMap[m] = 0);
+
+      filtered.forEach(t => {
+        if (t.amt >= 0) gross += t.amt;
+        else { refunds += t.amt; refundCount++; }
+        catMap[t.cat] = (catMap[t.cat] || 0) + t.amt;
+        modeMap[t.mode] = (modeMap[t.mode] || 0) + t.amt;
+        monthMap[t.month] = (monthMap[t.month] || 0) + t.amt;
+      });
+
+      const net = gross + refunds;
+      document.getElementById("kpiNet").textContent = fmtINR(net);
+      document.getElementById("kpiGross").textContent = "Gross " + fmtINR(gross) + " - Refunds";
+      document.getElementById("kpiCount").textContent = filtered.length;
+      document.getElementById("kpiRefund").textContent = (refunds < 0 ? "-" : "") + fmtINR(Math.abs(refunds));
+      document.getElementById("kpiRefundSub").textContent = refundCount + " Reconciled Refund Entries";
+
+      const modeEntries = Object.entries(modeMap).sort((a, b) => b[1] - a[1]);
+      if (modeEntries.length > 0 && net > 0) {
+        const [topM, topAmt] = modeEntries[0];
+        const pct = ((topAmt / net) * 100).toFixed(1);
+        document.getElementById("kpiTopMode").textContent = topM + " (" + pct + "%)";
+        document.getElementById("kpiTopModeSub").textContent = fmtINR(topAmt) + " net spend";
+      }
+
+      // 1. Category Donut
+      const catEntries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+      if (catChart) catChart.destroy();
+      catChart = new Chart(document.getElementById("catChart"), {
+        type: "doughnut",
+        data: {
+          labels: catEntries.map(e => e[0]),
+          datasets: [{ data: catEntries.map(e => Math.round(e[1])), backgroundColor: CAT_COLORS }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "right", labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+
+      // 2. Monthly Trend Line
+      if (trendChart) trendChart.destroy();
+      trendChart = new Chart(document.getElementById("trendChart"), {
+        type: "line",
+        data: {
+          labels: ["Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26", "Dec 26*"],
+          datasets: [
+            {
+              label: "Net Spend (INR)",
+              data: ALL_MONTHS.map(m => Math.round(monthMap[m])),
+              borderColor: "#2563EB",
+              backgroundColor: "rgba(37, 99, 235, 0.12)",
+              tension: 0.25,
+              fill: true,
+              pointRadius: 5
+            },
+            {
+              label: "Monthly Budget Cap (Rs. 20,600)",
+              data: [20600, 20600, 20600, 20600, 20600, 20600],
+              borderColor: "#DC2626",
+              borderDash: [6, 4],
+              pointRadius: 0
+            }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // 3. Payment Mode Bar
+      if (modeChart) modeChart.destroy();
+      modeChart = new Chart(document.getElementById("modeChart"), {
+        type: "bar",
+        data: {
+          labels: modeEntries.map(e => e[0]),
+          datasets: [{
+            label: "Net Spend (INR)",
+            data: modeEntries.map(e => Math.round(e[1])),
+            backgroundColor: ["#2563EB", "#0D9488", "#64748B", "#8B5CF6"]
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function resetFilters() {
+      document.getElementById("monthFilter").value = "ALL";
+      document.getElementById("modeFilter").value = "ALL";
+      document.getElementById("catFilter").value = "ALL";
+      updateDashboard();
+    }
+
+    ["monthFilter", "modeFilter", "catFilter"].forEach(id =>
+      document.getElementById(id).addEventListener("change", updateDashboard)
+    );
+    updateDashboard();
+  </script>
+</body>
+</html>

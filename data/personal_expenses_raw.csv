@@ -1,0 +1,213 @@
+txn_id,txn_timestamp,merchant_desc,raw_category,payment_mode,txn_type,amount_inr
+TXN1001,2026-07-02 10:15:00,PG Room Rent - Ghaziabad,Rent & Utilities,UPI,DEBIT,5500.0
+TXN1002,2026-07-05 10:25:00,Airtel Xstream Fiber Share,Rent & Utilities,UPI,DEBIT,499.0
+TXN1003,2026-07-08 10:35:00,Jio Prepaid Recharge,Rent & Utilities,UPI,DEBIT,299.0
+TXN1004,2026-07-29 18:24:00,PVVNL Electricity Bill,Rent & Utilities,UPI,DEBIT,944.14
+TXN1005,2026-07-07 10:12:00,ABES Canteen & Chai,Food & Dining,UPI,DEBIT,102.56
+TXN1006,2026-07-07 09:59:00,Swiggy Order,Food & Dining,UPI,DEBIT,323.26
+TXN1007,2026-07-11 18:55:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,110.38
+TXN1008,2026-07-20 18:58:00,Dominos Pizza Split,Food & Dining,Card,DEBIT,271.07
+TXN1009,2026-07-02 13:51:00,Gauri Cafe Snacks,Food & Dining,UPI,DEBIT,151.73
+TXN1010,2026-07-07 16:48:00,Zomato Dinner,Food & Dining,UPI,DEBIT,479.04
+TXN1011,2026-07-03 15:58:00,Swiggy Order,Food & Dining,UPI,DEBIT,413.99
+TXN1012,2026-07-13 10:21:00,Swiggy Order,Food & Dining,UPI,DEBIT,237.19
+TXN1013,2026-07-01 13:50:00,Dominos Pizza Split,Food & Dining,Card,DEBIT,417.03
+TXN1014,2026-07-12 16:11:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,86.76
+TXN1015,2026-07-28 15:12:00,Gauri Cafe Snacks,Food & Dining,UPI,DEBIT,77.92
+TXN1016,2026-07-06 22:36:00,Shared E-Rickshaw,Transport,Cash,DEBIT,24.09
+TXN1017,2026-07-26 22:49:00,DMRC Delhi Metro Card,Transport,UPI,DEBIT,329.03
+TXN1018,2026-07-15 19:25:00,DMRC Delhi Metro Card,Transport,UPI,DEBIT,262.85
+TXN1019,2026-07-16 09:18:00,Shared E-Rickshaw,,Cash,DEBIT,35.02
+TXN1020,2026-07-06 10:12:00,Rapido Bike Ride,Transport,UPI,DEBIT,102.58
+TXN1021,2026-07-05 14:15:00,Shared E-Rickshaw,Transport,Cash,DEBIT,20.91
+TXN1022,2026-07-10 21:46:00,Blinkit Instant Groceries,Shopping & Groceries,UPI,DEBIT,485.15
+TXN1023,2026-07-03 16:13:00,Reliance Smart Grocery,Shopping & Groceries,UPI,DEBIT,375.83
+TXN1024,2026-07-04 16:41:00,Blinkit Instant Groceries,Shopping & Groceries,UPI,DEBIT,445.65
+TXN1025,2026-07-27 13:48:00,Blinkit Instant Groceries,Shopping & Groceries,UPI,DEBIT,508.68
+TXN1026,2026-07-21 13:56:00,Reliance Smart Grocery,Shopping & Groceries,UPI,DEBIT,353.51
+TXN1027,2026-07-01 17:59:00,Stationery & Graph Sheets,Education,UPI,DEBIT,132.05
+TXN1028,2026-07-18 15:40:00,Lab File & Spiral Printouts,Education,Cash,DEBIT,73.79
+TXN1029,2026-07-02 10:15:00,Spotify Premium Student,Entertainment,UPI,DEBIT,59.0
+TXN1030,2026-07-29 11:39:00,Weekend Gaming Cafe,Entertainment,UPI,DEBIT,192.83
+TXN1031,2026-07-20 18:34:00,Weekend Gaming Cafe,Entertainment,UPI,DEBIT,200.14
+TXN1032,2026-07-15 18:58:00,Clinic Consultation Fee,,Cash,DEBIT,445.98
+TXN1033,2026-08-02 10:15:00,PG Room Rent - Ghaziabad,Rent & Utilities,UPI,DEBIT,5500.0
+TXN1034,2026-08-05 10:25:00,Airtel Xstream Fiber Share,Rent & Utilities,UPI,DEBIT,499.0
+TXN1035,2026-08-08 10:35:00,Jio Prepaid Recharge,Rent & Utilities,UPI,DEBIT,299.0
+TXN1036,2026-08-02 16:11:00,PVVNL Electricity Bill,Rent & Utilities,UPI,DEBIT,1025.45
+TXN1037,2026-08-02 18:04:00,PVVNL Electricity Bill,Rent & Utilities,UPI,DEBIT,718.8
+TXN1038,2026-08-10 20:24:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,88.56
+TXN1039,2026-08-19 19:50:00,Swiggy Order,Food & Dining,UPI,DEBIT,430.86
+TXN1040,2026-08-07 12:51:00,Gauri Cafe Snacks,Food & Dining,UPI,DEBIT,68.94
+TXN1041,2026-08-13 12:55:00,Zomato Dinner,Food & Dining,UPI,DEBIT,473.3
+TXN1042,2026-08-11 12:32:00,Gauri Cafe Snacks,Food & Dining,UPI,DEBIT,69.78
+TXN1043,2026-08-01 10:22:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,93.36
+TXN1044,2026-08-19 10:26:00,Swiggy Order,Food & Dining,UPI,DEBIT,407.92
+TXN1045,2026-08-16 16:24:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,96.14
+TXN1046,2026-08-31 20:07:00,ABES Canteen & Chai,Food & Dining,UPI,DEBIT,47.27
+TXN1047,2026-08-04 13:34:00,Zomato Dinner,Food & Dining,UPI,DEBIT,310.47
+TXN1048,2026-08-24 20:59:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,103.75
+TXN1049,2026-08-24 18:14:00,IRCTC Train Ticket,Transport,Card,DEBIT,876.01
+TXN1050,2026-08-20 22:22:00,IRCTC Train Ticket,Transport,Card,DEBIT,512.7
+TXN1051,2026-08-14 15:44:00,Rapido Bike Ride,Transport,UPI,DEBIT,117.52
+TXN1052,2026-08-25 15:18:00,DMRC Delhi Metro Card,,UPI,DEBIT,289.52
+TXN1053,2026-08-20 17:31:00,Uber Auto Ghaziabad,Transport,UPI,DEBIT,202.56
+TXN1054,2026-08-19 08:33:00,DMRC Delhi Metro Card,Transport,UPI,DEBIT,366.03
+TXN1055,2026-08-18 19:49:00,Blinkit Instant Groceries,MISC,UPI,DEBIT,421.72
+TXN1056,2026-08-08 09:08:00,Reliance Smart Grocery,Shopping & Groceries,UPI,DEBIT,609.54
+TXN1057,2026-08-21 19:05:00,Flipkart Apparel & Footwear,Shopping & Groceries,Card,DEBIT,1320.75
+TXN1058,2026-08-07 12:45:00,DMart Monthly Essentials,Shopping & Groceries,Card,DEBIT,368.11
+TXN1059,2026-08-15 10:14:00,Flipkart Apparel & Footwear,Shopping & Groceries,Card,DEBIT,625.07
+TXN1060,2026-08-31 12:56:00,Reliance Smart Grocery,Shopping & Groceries,UPI,DEBIT,524.97
+TXN1061,2026-08-28 14:19:00,Lab File & Spiral Printouts,Education,Cash,DEBIT,72.8
+TXN1062,2026-08-09 17:59:00,Engineering Reference Book,Education,Amazon Pay,DEBIT,536.05
+TXN1063,2026-08-02 10:15:00,Spotify Premium Student,Entertainment,UPI,DEBIT,59.0
+TXN1064,2026-08-08 10:37:00,Weekend Gaming Cafe,Entertainment,UPI,DEBIT,313.2
+TXN1065,2026-08-14 16:42:00,Weekend Gaming Cafe,Entertainment,UPI,DEBIT,304.39
+TXN1066,2026-08-15 17:07:00,MedPlus OTC & Supplements,Healthcare,Card,DEBIT,242.06
+TXN1067,2026-09-02 10:15:00,PG Room Rent - Ghaziabad,Rent & Utilities,UPI,DEBIT,5500.0
+TXN1068,2026-09-05 10:25:00,Airtel Xstream Fiber Share,Rent & Utilities,UPI,DEBIT,499.0
+TXN1069,2026-09-08 10:35:00,Jio Prepaid Recharge,Rent & Utilities,UPI,DEBIT,299.0
+TXN1070,2026-09-11 08:21:00,PVVNL Electricity Bill,Rent & Utilities,UPI,DEBIT,842.08
+TXN1071,2026-09-15 13:43:00,Swiggy Order,Food & Dining,UPI,DEBIT,388.04
+TXN1072,2026-09-20 22:11:00,Swiggy Order,Food & Dining,UPI,DEBIT,276.76
+TXN1073,2026-09-05 20:10:00,Zomato Dinner,Food & Dining,UPI,DEBIT,367.08
+TXN1074,2026-09-10 13:25:00,Gauri Cafe Snacks,Food & Dining,UPI,DEBIT,83.23
+TXN1075,2026-09-20 10:33:00,Zomato Dinner,,UPI,DEBIT,399.22
+TXN1076,2026-09-08 17:18:00,Swiggy Order,Food & Dining,UPI,DEBIT,399.25
+TXN1077,2026-09-12 12:03:00,Swiggy Order,Food & Dining,UPI,DEBIT,434.93
+TXN1078,2026-09-10 08:42:00,Gauri Cafe Snacks,Food & Dining,UPI,DEBIT,115.05
+TXN1079,2026-09-20 13:59:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,89.28
+TXN1080,2026-09-08 22:28:00,ABES Canteen & Chai,Food & Dining,UPI,DEBIT,40.95
+TXN1081,2026-09-25 12:05:00,Dominos Pizza Split,Food & Dining,Card,DEBIT,289.82
+TXN1082,2026-09-26 19:52:00,Dominos Pizza Split,Food & Dining,Card,DEBIT,309.35
+TXN1083,2026-09-07 13:19:00,DMRC Delhi Metro Card,Transport,UPI,DEBIT,245.03
+TXN1084,2026-09-05 22:57:00,Rapido Bike Ride,Transport,UPI,DEBIT,130.68
+TXN1085,2026-09-10 11:37:00,Rapido Bike Ride,Transport,UPI,DEBIT,130.16
+TXN1086,2026-09-24 16:33:00,Shared E-Rickshaw,Transport,Cash,DEBIT,44.55
+TXN1087,2026-09-06 10:25:00,Shared E-Rickshaw,Transport,Cash,DEBIT,44.84
+TXN1088,2026-09-11 14:32:00,DMRC Delhi Metro Card,Transport,UPI,DEBIT,242.66
+TXN1089,2026-09-07 12:09:00,Uber Auto Ghaziabad,Transport,UPI,DEBIT,133.07
+TXN1090,2026-09-15 08:13:00,IRCTC Train Ticket,Transport,Card,DEBIT,744.64
+TXN1091,2026-09-15 22:47:00,IRCTC Train Ticket,Transport,Card,DEBIT,778.33
+TXN1092,2026-09-04 17:43:00,Blinkit Instant Groceries,Shopping & Groceries,UPI,DEBIT,357.75
+TXN1093,2026-09-10 22:26:00,Blinkit Instant Groceries,Shopping & Groceries,UPI,DEBIT,488.97
+TXN1094,2026-09-14 09:33:00,Flipkart Apparel & Footwear,Shopping & Groceries,Card,DEBIT,1255.02
+TXN1095,2026-09-15 18:39:00,Blinkit Instant Groceries,Shopping & Groceries,UPI,DEBIT,257.92
+TXN1096,2026-09-01 12:57:00,Engineering Reference Book,Education,Amazon Pay,DEBIT,519.28
+TXN1097,2026-09-01 09:48:00,Udemy / Coursera Course,,Card,DEBIT,514.05
+TXN1098,2026-09-02 10:15:00,Spotify Premium Student,,UPI,DEBIT,59.0
+TXN1099,2026-09-07 21:32:00,Badminton Court Booking Split,Entertainment,UPI,DEBIT,187.83
+TXN1100,2026-09-27 10:43:00,MedPlus OTC & Supplements,Healthcare,Card,DEBIT,367.32
+TXN1101,2026-10-02 10:15:00,PG Room Rent - Ghaziabad,Rent & Utilities,UPI,DEBIT,5500.0
+TXN1102,2026-10-05 10:25:00,Airtel Xstream Fiber Share,Rent & Utilities,UPI,DEBIT,499.0
+TXN1103,2026-10-08 10:35:00,Jio Prepaid Recharge,Rent & Utilities,UPI,DEBIT,299.0
+TXN1104,2026-10-27 09:20:00,PVVNL Electricity Bill,Rent & Utilities,UPI,DEBIT,835.0
+TXN1105,2026-10-30 12:48:00,RO Drinking Water Cans,Rent & Utilities,Cash,DEBIT,210.09
+TXN1106,2026-10-15 12:27:00,Gauri Cafe Snacks,Food & Dining,UPI,DEBIT,106.92
+TXN1107,2026-10-19 13:16:00,ABES Canteen & Chai,Food & Dining,UPI,DEBIT,42.11
+TXN1108,2026-10-21 16:50:00,Gauri Cafe Snacks,Food & Dining,UPI,DEBIT,91.09
+TXN1109,2026-10-14 17:06:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,106.68
+TXN1110,2026-10-08 13:35:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,95.98
+TXN1111,2026-10-18 17:11:00,Zomato Dinner,Food & Dining,UPI,DEBIT,258.89
+TXN1112,2026-10-24 14:38:00,Zomato Dinner,Food & Dining,UPI,DEBIT,372.01
+TXN1113,2026-10-03 21:09:00,Gauri Cafe Snacks,Uncategorised,UPI,DEBIT,96.15
+TXN1114,2026-10-18 21:45:00,Swiggy Order,Food & Dining,UPI,DEBIT,258.4
+TXN1115,2026-10-27 13:32:00,ABES Canteen & Chai,Food & Dining,UPI,DEBIT,36.91
+TXN1116,2026-10-05 18:00:00,Dominos Pizza Split,,Card,DEBIT,314.89
+TXN1117,2026-10-22 08:58:00,Zomato Dinner,,UPI,DEBIT,445.06
+TXN1118,2026-10-10 10:27:00,Swiggy Order,Food & Dining,UPI,DEBIT,307.31
+TXN1119,2026-10-07 21:47:00,Swiggy Order,Food & Dining,UPI,DEBIT,375.08
+TXN1120,2026-10-23 08:44:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,101.46
+TXN1121,2026-10-30 13:01:00,Dominos Pizza Split,Food & Dining,Card,DEBIT,273.25
+TXN1122,2026-10-20 13:30:00,ABES Canteen & Chai,Food & Dining,UPI,DEBIT,50.87
+TXN1123,2026-10-04 12:10:00,Rapido Bike Ride,Transport,UPI,DEBIT,124.43
+TXN1124,2026-10-12 16:52:00,Shared E-Rickshaw,Transport,Cash,DEBIT,41.01
+TXN1125,2026-10-31 20:36:00,DMRC Delhi Metro Card,Transport,UPI,DEBIT,379.51
+TXN1126,2026-10-21 16:53:00,Rapido Bike Ride,Transport,UPI,DEBIT,135.42
+TXN1127,2026-10-02 15:33:00,Shared E-Rickshaw,Transport,Cash,DEBIT,44.45
+TXN1128,2026-10-07 22:51:00,Uber Auto Ghaziabad,Transport,UPI,DEBIT,117.97
+TXN1129,2026-10-10 16:47:00,Rapido Bike Ride,Transport,UPI,DEBIT,117.86
+TXN1130,2026-10-12 19:29:00,DMRC Delhi Metro Card,,UPI,DEBIT,248.68
+TXN1131,2026-10-19 19:38:00,DMRC Delhi Metro Card,Transport,UPI,DEBIT,364.06
+TXN1132,2026-10-29 10:01:00,IRCTC Train Ticket,Transport,Card,DEBIT,729.25
+TXN1133,2026-10-06 20:23:00,DMRC Delhi Metro Card,Transport,UPI,DEBIT,259.63
+TXN1134,2026-10-26 13:56:00,IRCTC Train Ticket,Transport,Card,DEBIT,666.29
+TXN1135,2026-10-16 21:42:00,DMart Monthly Essentials,Shopping & Groceries,Card,DEBIT,596.76
+TXN1136,2026-10-31 14:03:00,Reliance Smart Grocery,Shopping & Groceries,UPI,DEBIT,410.9
+TXN1137,2026-10-19 11:30:00,DMart Monthly Essentials,Shopping & Groceries,Card,DEBIT,519.89
+TXN1138,2026-10-01 15:46:00,Amazon Accessories/Gadgets,Shopping & Groceries,Card,DEBIT,1724.88
+TXN1139,2026-10-14 18:08:00,Reliance Smart Grocery,Shopping & Groceries,UPI,DEBIT,314.43
+TXN1140,2026-10-23 08:20:00,Flipkart Apparel & Footwear,Shopping & Groceries,Card,DEBIT,1159.78
+TXN1141,2026-10-23 17:01:00,Blinkit Instant Groceries,Shopping & Groceries,UPI,DEBIT,470.6
+TXN1142,2026-10-05 16:04:00,DMart Monthly Essentials,Shopping & Groceries,Card,DEBIT,312.94
+TXN1143,2026-10-05 21:41:00,Amazon Accessories/Gadgets,Shopping & Groceries,Card,DEBIT,856.71
+TXN1144,2026-10-10 08:25:00,Stationery & Graph Sheets,Education,UPI,DEBIT,126.53
+TXN1145,2026-10-16 18:36:00,Udemy / Coursera Course,Education,Card,DEBIT,535.73
+TXN1146,2026-10-02 10:15:00,Spotify Premium Student,Entertainment,UPI,DEBIT,59.0
+TXN1147,2026-10-13 15:28:00,BookMyShow Movie Ticket,,UPI,DEBIT,327.23
+TXN1148,2026-10-06 12:08:00,BookMyShow Movie Ticket,Entertainment,UPI,DEBIT,439.26
+TXN1149,2026-10-15 08:11:00,Clinic Consultation Fee,Healthcare,Cash,DEBIT,463.01
+TXN1150,2026-11-02 10:15:00,PG Room Rent - Ghaziabad,Rent & Utilities,UPI,DEBIT,5500.0
+TXN1151,2026-11-05 10:25:00,Airtel Xstream Fiber Share,Rent & Utilities,UPI,DEBIT,499.0
+TXN1152,2026-11-08 10:35:00,Jio Prepaid Recharge,Rent & Utilities,UPI,DEBIT,299.0
+TXN1153,2026-11-09 11:08:00,RO Drinking Water Cans,Rent & Utilities,Cash,DEBIT,190.17
+TXN1154,2026-11-06 20:40:00,Gauri Cafe Snacks,Food & Dining,UPI,DEBIT,170.23
+TXN1155,2026-11-24 15:05:00,Zomato Dinner,Food & Dining,UPI,DEBIT,488.48
+TXN1156,2026-11-01 10:40:00,Hostel/PG Mess Extra Meal,Uncategorised,Cash,DEBIT,118.41
+TXN1157,2026-11-10 22:00:00,Zomato Dinner,Food & Dining,UPI,DEBIT,332.27
+TXN1158,2026-11-21 10:50:00,Zomato Dinner,Food & Dining,UPI,DEBIT,240.65
+TXN1159,2026-11-07 19:34:00,Swiggy Order,,UPI,DEBIT,409.82
+TXN1160,2026-11-22 18:47:00,Gauri Cafe Snacks,Food & Dining,UPI,DEBIT,154.32
+TXN1161,2026-11-30 22:42:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,141.74
+TXN1162,2026-11-30 09:49:00,ABES Canteen & Chai,Food & Dining,UPI,DEBIT,35.38
+TXN1163,2026-11-02 22:03:00,Zomato Dinner,Food & Dining,UPI,DEBIT,484.91
+TXN1164,2026-11-02 20:25:00,Dominos Pizza Split,Food & Dining,Card,DEBIT,331.76
+TXN1165,2026-11-14 14:24:00,Rapido Bike Ride,Transport,UPI,DEBIT,126.74
+TXN1166,2026-11-10 15:29:00,Uber Auto Ghaziabad,Transport,UPI,DEBIT,207.57
+TXN1167,2026-11-17 18:45:00,Shared E-Rickshaw,MISC,Cash,DEBIT,24.59
+TXN1168,2026-11-28 15:55:00,IRCTC Train Ticket,Uncategorised,Card,DEBIT,560.63
+TXN1169,2026-11-24 14:51:00,IRCTC Train Ticket,,Card,DEBIT,879.69
+TXN1170,2026-11-15 15:20:00,Shared E-Rickshaw,Transport,Cash,DEBIT,45.52
+TXN1171,2026-11-04 09:52:00,IRCTC Train Ticket,Transport,Card,DEBIT,490.64
+TXN1172,2026-11-03 17:27:00,Rapido Bike Ride,Transport,UPI,DEBIT,128.11
+TXN1173,2026-11-25 12:06:00,Amazon Accessories/Gadgets,Shopping & Groceries,Card,DEBIT,1527.44
+TXN1174,2026-11-20 17:32:00,Flipkart Apparel & Footwear,Shopping & Groceries,Card,DEBIT,1252.81
+TXN1175,2026-11-11 16:28:00,Amazon Accessories/Gadgets,,Card,DEBIT,1390.53
+TXN1176,2026-11-17 15:18:00,Blinkit Instant Groceries,Uncategorised,UPI,DEBIT,277.44
+TXN1177,2026-11-13 21:08:00,Engineering Reference Book,Education,Amazon Pay,DEBIT,507.56
+TXN1178,2026-11-26 13:11:00,Stationery & Graph Sheets,Education,UPI,DEBIT,134.04
+TXN1179,2026-11-02 10:15:00,Spotify Premium Student,Entertainment,UPI,DEBIT,59.0
+TXN1180,2026-11-12 17:22:00,Weekend Gaming Cafe,Entertainment,UPI,DEBIT,336.87
+TXN1181,2026-11-11 15:43:00,Weekend Gaming Cafe,Entertainment,UPI,DEBIT,294.1
+TXN1182,2026-11-07 10:33:00,Apollo Pharmacy Medicines,Healthcare,UPI,DEBIT,356.0
+TXN1183,2026-12-02 10:15:00,PG Room Rent - Ghaziabad,Rent & Utilities,UPI,DEBIT,5500.0
+TXN1184,2026-12-05 10:25:00,Airtel Xstream Fiber Share,Rent & Utilities,UPI,DEBIT,499.0
+TXN1185,2026-12-08 10:35:00,Jio Prepaid Recharge,Rent & Utilities,UPI,DEBIT,299.0
+TXN1186,2026-12-08 11:19:00,RO Drinking Water Cans,Rent & Utilities,Cash,DEBIT,179.16
+TXN1187,2026-12-10 14:52:00,ABES Canteen & Chai,Food & Dining,UPI,DEBIT,89.36
+TXN1188,2026-12-10 12:44:00,Hostel/PG Mess Extra Meal,Food & Dining,Cash,DEBIT,95.47
+TXN1189,2026-12-11 10:28:00,Swiggy Order,Food & Dining,UPI,DEBIT,312.34
+TXN1190,2026-12-10 19:01:00,Swiggy Order,Food & Dining,UPI,DEBIT,237.04
+TXN1191,2026-12-14 19:36:00,Zomato Dinner,Food & Dining,UPI,DEBIT,363.89
+TXN1192,2026-12-12 16:48:00,Dominos Pizza Split,Food & Dining,Card,DEBIT,361.54
+TXN1193,2026-12-07 11:44:00,Uber Auto Ghaziabad,Transport,UPI,DEBIT,160.89
+TXN1194,2026-12-14 17:00:00,DMRC Delhi Metro Card,Transport,UPI,DEBIT,334.38
+TXN1195,2026-12-03 14:21:00,Rapido Bike Ride,Transport,UPI,DEBIT,134.41
+TXN1196,2026-12-07 16:35:00,DMart Monthly Essentials,Shopping & Groceries,Card,DEBIT,581.29
+TXN1197,2026-12-12 19:09:00,DMart Monthly Essentials,Shopping & Groceries,Card,DEBIT,317.93
+TXN1198,2026-12-01 17:09:00,Stationery & Graph Sheets,Uncategorised,UPI,DEBIT,91.99
+TXN1199,2026-12-11 13:12:00,Stationery & Graph Sheets,Education,UPI,DEBIT,177.74
+TXN1200,2026-12-02 10:15:00,Spotify Premium Student,Entertainment,UPI,DEBIT,59.0
+TXN1201,2026-12-09 16:15:00,BookMyShow Movie Ticket,Entertainment,UPI,DEBIT,468.13
+TXN1202,2026-12-10 10:51:00,BookMyShow Movie Ticket,Entertainment,UPI,DEBIT,453.01
+TXN1203,2026-12-11 12:21:00,Apollo Pharmacy Medicines,Healthcare,UPI,DEBIT,435.68
+TXN9001,31-07-2026 23:48:00,Zomato Late Night Order,Food & Dining,UPI,DEBIT,345.0
+TXN9002,31-08-2026 23:54:00,Blinkit Midnight Snacks,,UPI,DEBIT,260.0
+TXN9003,30-09-2026 23:41:00,Rapido Late Ride,Uncategorised,UPI,DEBIT,135.0
+TXN9004,31-10-2026 23:57:00,Amazon Festive Deal,Shopping & Groceries,Card,DEBIT,1690.0
+TXN9005,30-11-2026 23:45:00,Swiggy Exam Night Meal,MISC,UPI,DEBIT,290.0
+TXN9101,2026-08-14 16:20:00,Zomato Cancelled Order Refund,Food & Dining,UPI,REFUND,-420.0
+TXN9102,2026-10-12 11:05:00,Amazon Return Refund,Shopping & Groceries,Card,REFUND,-1299.0
+TXN9103,2026-11-21 18:40:00,IRCTC Ticket Cancellation Refund,Transport,Card,REFUND,-380.0
+TXN9104,2026-12-06 14:15:00,Blinkit Missing Item Refund,,UPI,REFUND,-175.0
